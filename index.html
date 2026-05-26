@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Jardel Leandro | Pintura Profissional &amp; Texturas</title>
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&amp;family=Work+Sans:wght@400;500&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#1b1c1c",
+                        "surface": "#fbf9f8",
+                        "surface-container-high": "#eae8e7",
+                        "tertiary-fixed-dim": "#c5c7c8",
+                        "primary-container": "#0d1c32",
+                        "on-tertiary-container": "#828485",
+                        "surface-dim": "#dbd9d9",
+                        "secondary": "#775a19",
+                        "inverse-on-surface": "#f2f0f0",
+                        "secondary-container": "#fed488",
+                        "outline-variant": "#c5c6cd",
+                        "secondary-fixed": "#ffdea5",
+                        "surface-bright": "#fbf9f8",
+                        "tertiary-container": "#191c1d",
+                        "surface-container-low": "#f5f3f3",
+                        "inverse-primary": "#b9c7e4",
+                        "on-primary-fixed-variant": "#39475f",
+                        "outline": "#75777e",
+                        "secondary-fixed-dim": "#e9c176",
+                        "inverse-surface": "#303030",
+                        "on-surface-variant": "#44474d",
+                        "surface-container-highest": "#e4e2e2",
+                        "background": "#fbf9f8",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#191c1d",
+                        "on-secondary-fixed-variant": "#5d4201",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#785a1a",
+                        "on-tertiary-fixed-variant": "#454748",
+                        "surface-container": "#efeded",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#515f78",
+                        "primary-fixed": "#d6e3ff",
+                        "on-secondary-fixed": "#261900",
+                        "primary-fixed-dim": "#b9c7e4",
+                        "on-primary-fixed": "#0d1c32",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#e1e3e4",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e4e2e2",
+                        "on-primary-container": "#76849f",
+                        "on-surface": "#1b1c1c",
+                        "primary": "#000000",
+                        "tertiary": "#000000"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0rem",
+                        "lg": "0rem",
+                        "xl": "0rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "32px",
+                        "margin-desktop": "80px",
+                        "section-gap": "160px",
+                        "margin-tablet": "40px",
+                        "margin-mobile": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Work Sans"],
+                        "body-md": ["Work Sans"],
+                        "label-caps": ["Manrope"],
+                        "display-lg": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "headline-lg": ["Manrope"],
+                        "label-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "200" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "300" }],
+                        "label-md": ["14px", { "lineHeight": "1", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .text-outline-gold {
+            -webkit-text-stroke: 1px #775a19;
+            color: transparent;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Asymmetric custom mask for hero or section images */
+        .editorial-mask {
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+    <!-- TopAppBar -->
+    <header
+        class="fixed top-0 left-0 w-full flex justify-between items-center px-margin-mobile md:px-margin-desktop py-6 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 z-50">
+        <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined text-primary cursor-pointer" data-icon="menu">menu</span>
+            <span class="material-symbols-outlined text-primary text-3xl">
+                format_paint
+            </span>
+
+            <span class="font-headline text-2xl font-bold text-primary">
+                JARDEL LEANDRO
+            </span>
+        </div>
+        <nav class="hidden md:flex gap-8 items-center">
+            <a class="font-label-caps text-label-caps text-secondary font-bold hover:text-secondary transition-colors"
+                href="#inicio">Início</a>
+            <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors"
+                href="#sobre">Sobre</a>
+            <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors"
+                href="#servicos">Serviços</a>
+            <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors"
+                href="#portfolio">Portfólio</a>
+            <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors"
+                href="#contato">Contato</a>
+        </nav>
+        <a href="https://wa.me/5531996501538?text=Olá%20Jardel,%20vim%20pelo%20site%20e%20gostaria%20de%20um%20orçamento."
+            target="_blank"
+            class="bg-primary-container text-surface px-6 py-3 font-label-caps text-label-caps hover:bg-secondary transition-all duration-300 inline-flex items-center justify-center">
+
+            ORÇAMENTO
+
+        </a>
+    </header>
+    <!-- NavigationDrawer (Mobile Focus Overlay - Hidden by default) -->
+    <div class="fixed inset-y-0 left-0 z-[60] h-screen w-80 bg-surface shadow-xl -translate-x-full transition-transform duration-400 ease-in-out"
+        id="drawer">
+        <div class="p-8 flex flex-col h-full">
+            <div class="flex justify-between items-center mb-12">
+                <span class="font-display-lg text-headline-md text-primary">Navegação</span>
+                <span class="material-symbols-outlined cursor-pointer" data-icon="close" id="close-drawer">close</span>
+            </div>
+            <nav class="flex flex-col gap-6">
+                <a class="flex items-center gap-4 p-4 bg-secondary-container text-on-secondary-container rounded-lg"
+                    href="#inicio">
+                    <span class="material-symbols-outlined" data-icon="home">home</span>
+                    <span class="font-label-caps text-label-caps">Início</span>
+                </a>
+                <a class="flex items-center gap-4 p-4 text-on-surface-variant hover:bg-surface-container-highest transition-colors"
+                    href="#sobre">
+                    <span class="material-symbols-outlined" data-icon="person">person</span>
+                    <span class="font-label-caps text-label-caps">Sobre</span>
+                </a>
+                <a class="flex items-center gap-4 p-4 text-on-surface-variant hover:bg-surface-container-highest transition-colors"
+                    href="#servicos">
+                    <span class="material-symbols-outlined" data-icon="format_paint">format_paint</span>
+                    <span class="font-label-caps text-label-caps">Serviços</span>
+                </a>
+                <a class="flex items-center gap-4 p-4 text-on-surface-variant hover:bg-surface-container-highest transition-colors"
+                    href="#portfolio">
+                    <span class="material-symbols-outlined" data-icon="gallery_thumbnail">gallery_thumbnail</span>
+                    <span class="font-label-caps text-label-caps">Portfólio</span>
+                </a>
+                <a class="flex items-center gap-4 p-4 text-on-surface-variant hover:bg-surface-container-highest transition-colors"
+                    href="#contato">
+                    <span class="material-symbols-outlined" data-icon="chat">chat</span>
+                    <span class="font-label-caps text-label-caps">Contato</span>
+                </a>
+            </nav>
+        </div>
+    </div>
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-24 overflow-hidden" id="inicio">
+        <div class="absolute inset-0 z-0">
+            <img alt="Pintura Profissional" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBzdls8dCJVl4zoKtzMBdGQcx6boMjiDOT_Lqd8yEcImvvu_iQCq6u-oZ9pnNrP-Prg6_5vW3x3r84KL9TNcJxkq5KwaXwaERymsAODHvYM4rK0W1FLEessN-mapsoxw4TEPnt6XZTrq0YN1555XxvC7keQYVGbSzxUXbYXHKzHVf6w5JqQoMS9cDSlqlVq2EECn3m89MmALrsyoGlUzJoDMl4P7rGyp8h5tGghxz64aW6nnv0FbzsSOZ4bzxFYkpr9qXaP5j6hTk">
+            <div class="absolute inset-0 bg-primary-container/70 backdrop-blur-[2px]"></div>
+        </div>
+        <div
+            class="relative z-10 w-full px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-12 gap-gutter">
+            <div class="md:col-span-8 flex flex-col gap-8">
+                <span class="font-label-caps text-label-caps text-secondary-fixed reveal active">ESTÉTICA
+                    ARQUITETÔNICA</span>
+                <h2
+                    class="font-display-lg text-[48px] md:text-display-lg text-surface leading-[1.1] reveal delay-100 active">
+                    Pintura Profissional com <br>
+                    <span class="text-outline-gold italic">Qualidade</span> e <br>
+                    Acabamento Impecável
+                </h2>
+                <p class="font-body-lg text-body-lg text-tertiary-fixed-dim max-w-xl reveal delay-200 active">
+                    Serviços de pintura residencial, comercial, texturas e cimento queimado em Belo Horizonte e região.
+                    Transformamos paredes em arte.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 reveal delay-300 active">
+                    <a href="https://wa.me/5531996501538?text=Olá%20Jardel,%20quero%20transformar%20meu%20ambiente%20e%20gostaria%20de%20um%20orçamento."
+                        target="_blank"
+                        class="bg-secondary text-surface px-8 py-5 font-label-caps text-label-caps hover:bg-secondary-fixed-dim hover:text-primary transition-all duration-500 inline-flex items-center justify-center">
+
+                        FALE AGORA COM O ESPECIALISTA
+                    </a>
+                    <button
+                        class="border border-secondary text-secondary px-8 py-5 font-label-caps text-label-caps hover:bg-secondary hover:text-surface transition-all duration-500">
+                        VER PORTFÓLIO
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Sobre Section -->
+    <section class="py-section-gap px-margin-mobile md:px-margin-desktop" id="sobre">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-16 items-center">
+            <div class="md:col-span-6 relative reveal active">
+                <div class="absolute -top-4 -left-4 w-full h-full border border-secondary z-0"></div>
+                <img alt="Profissional Jardel Leandro em ação"
+                    class="relative z-10 w-full aspect-[4/5] object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9r_HSQLc-AOlLQOTtb1l_BLyowbF7YZhqhgnHncQQtr7Qn4qxoKi3Wdi_B2MYo7wH2KuNAkc6YYrxY4FL3fBx3z6Mn482eTVmj3qIHVv37a9n-rJlmoP4_QSipkEjFtMtZ12gX0AbthXlU-_5omSK4ifsUsN82yAAInNDzNK6HK7ptlOjvHLOTho-WgwCCfDqgykD5R1PM99v4zEgMUjpaa89RZfEzipFexGkPAy4bkVghCUaPkaDNm6wluW7h4z7ZtIJUCVqDnc">
+            </div>
+            <div class="md:col-span-6 flex flex-col gap-8 reveal delay-200 active">
+                <span class="font-label-caps text-label-caps text-secondary">A EXPERIÊNCIA</span>
+                <h3 class="font-display-lg text-headline-lg text-primary">Mestre em acabamentos com mais de 15 anos de
+                    mercado.</h3>
+                <p class="font-body-lg text-body-lg text-on-surface-variant">
+                    Para nós, uma parede não é apenas uma superfície; é o pano de fundo da sua vida. Especializado em
+                    técnicas premium como cimento queimado e texturas projetadas, Jardel Leandro traz o rigor da
+                    arquitetura para a ponta do pincel.
+                </p>
+                <ul class="flex flex-col gap-4">
+                    <li class="flex items-center gap-3">
+                        <span class="w-2 h-2 bg-secondary"></span>
+                        <span class="font-label-md text-label-md text-on-surface">Acabamento Premium Level 5</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="w-2 h-2 bg-secondary"></span>
+                        <span class="font-label-md text-label-md text-on-surface">Organização e Limpeza Rigorosa</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="w-2 h-2 bg-secondary"></span>
+                        <span class="font-label-md text-label-md text-on-surface">Pontualidade em Cada Entrega</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <!-- Serviços Section -->
+    <section class="bg-surface-container-low py-section-gap px-margin-mobile md:px-margin-desktop" id="servicos">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8 reveal active">
+            <div class="max-w-2xl">
+                <span class="font-label-caps text-label-caps text-secondary mb-4 block">SOLUÇÕES</span>
+                <h3 class="font-display-lg text-headline-lg text-primary">Especialidades que elevam o seu ambiente</h3>
+            </div>
+            <div class="h-px flex-1 bg-outline-variant/30 mx-8 hidden md:block"></div>
+            <span class="font-label-caps text-label-caps text-on-surface-variant">4 CATEGORIAS</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter reveal delay-100 active">
+            <!-- Residencial -->
+            <div
+                class="group flex flex-col gap-6 p-8 bg-surface border-t-2 border-transparent hover:border-secondary transition-all duration-500">
+                <span class="material-symbols-outlined text-4xl text-secondary" data-icon="home_work">home_work</span>
+                <h4 class="font-headline-md text-headline-md">Pintura Residencial</h4>
+                <p class="font-body-md text-on-surface-variant">Cuidado extremo com móveis e pisos, garantindo uma
+                    renovação tranquila para seu lar.</p>
+                <div class="w-12 h-0.5 bg-outline-variant group-hover:w-full transition-all duration-500"></div>
+            </div>
+            <!-- Comercial -->
+            <div
+                class="group flex flex-col gap-6 p-8 bg-surface border-t-2 border-transparent hover:border-secondary transition-all duration-500">
+                <span class="material-symbols-outlined text-4xl text-secondary" data-icon="apartment">apartment</span>
+                <h4 class="font-headline-md text-headline-md">Pintura Comercial</h4>
+                <p class="font-body-md text-on-surface-variant">Execução rápida e eficiente para lojas, escritórios e
+                    galpões sem interromper seus negócios.</p>
+                <div class="w-12 h-0.5 bg-outline-variant group-hover:w-full transition-all duration-500"></div>
+            </div>
+            <!-- Cimento Queimado -->
+            <div
+                class="group flex flex-col gap-6 p-8 bg-surface border-t-2 border-transparent hover:border-secondary transition-all duration-500 relative overflow-hidden">
+                <div
+                    class="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-700 pointer-events-none">
+                    <img alt="Texture Preview" class="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxgO10wYYYtbSRgEke2uH3yObTjxywUhrx5S0cxxaCYpjT3rrRCLs71OvWoihY3PJYFpIsWd9EHGIs4cKLOGGoGWxky5DBxSbsKkBEVonMMjJDJI8eQ5RWJutlVjiwCePCTcu0mt1xc60h5We4SZ6CjsPxrkojfe6n_uj8lFK_J8JHndMPkxod48X9aohxzAABizTAcTf42LKliauIszrk4HBpBhv5TsnTUFIO2L-cpt7Gh8whdFb0Md1SqK315kBP6_6JRBlg2Po">
+                </div>
+                <span class="material-symbols-outlined text-4xl text-secondary" data-icon="layers">layers</span>
+                <h4 class="font-headline-md text-headline-md">Cimento Queimado</h4>
+                <p class="font-body-md text-on-surface-variant">A tendência industrial com toque aveludado. Modernidade
+                    e sofisticação em cada camada.</p>
+                <div class="w-12 h-0.5 bg-outline-variant group-hover:w-full transition-all duration-500"></div>
+            </div>
+            <!-- Texturas -->
+            <div
+                class="group flex flex-col gap-6 p-8 bg-surface border-t-2 border-transparent hover:border-secondary transition-all duration-500 relative overflow-hidden">
+                <div
+                    class="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-700 pointer-events-none">
+                    <img alt="Texture Preview" class="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6Q8PFoPg-snJ8YEJA0IfUs5iUcMA9nnUKMy_W0a_MXUe_hwZ-HFyvE8GDjYg4-RhxU0tQT1WSvOObmN0k_2zUobW1vrYYRKY-AoTARN5-d5FYzJVfYdMHLJCY8QKX7v3We2-8sAsble4gsDB3ZnotfUUWVA5DgtOUaGkrN-H_FgEDZ8U8nCA-nc9edyrYPNGdBNQQ0JvBMMWAWDdgQA3N2NzXiZKYA50JTVxg_l5Lqojy_3CokB7EZ_keYaH6XIx7bjkYwaaXM1E">
+                </div>
+                <span class="material-symbols-outlined text-4xl text-secondary" data-icon="texture">texture</span>
+                <h4 class="font-headline-md text-headline-md">Texturas Decorativas</h4>
+                <p class="font-body-md text-on-surface-variant">Do rústico ao geométrico, criamos relevos que jogam com
+                    a luz e a sombra do ambiente.</p>
+                <div class="w-12 h-0.5 bg-outline-variant group-hover:w-full transition-all duration-500"></div>
+            </div>
+        </div>
+    </section>
+    <section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface" id="arte-em-movimento">
+
+        <div class="flex flex-col items-center text-center mb-16">
+
+            <span class="font-label-caps text-label-caps text-secondary mb-4 tracking-[0.2em]">
+                A ARTE DO PROCESSO
+            </span>
+
+            <h3 class="font-display-lg text-headline-lg text-primary mb-6">
+                Arte em Movimento
+            </h3>
+
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                Veja o cuidado e a precisão em cada detalhe da execução.
+            </p>
+
+        </div>
+
+        <div class="w-full max-w-x1 mx-auto overflow-hidden rounded-3x1 shadow-2xl">
+
+            <video id="video-jardel" class="w-full rounded-3xl" controls muted playsinline poster="capa-video.jpeg">
+
+                <source src="jardel.mp4" type="video/mp4">
+
+            </video>
+
+        </div>
+
+    </section>
+
+
+    <!-- Portfolio Section -->
+    <section class="py-section-gap px-margin-mobile md:px-margin-desktop" id="portfolio">
+        <div class="mb-16 reveal active">
+            <span class="font-label-caps text-label-caps text-secondary mb-4 block">PROJETOS SELECIONADOS</span>
+            <h3 class="font-display-lg text-headline-lg text-primary">A evidência do nosso rigor</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 reveal delay-100 active">
+            <!-- Project 1 -->
+            <div class="flex flex-col gap-6">
+                <div class="overflow-hidden bg-surface-container-highest aspect-[16/10]">
+                    <img alt="Ambiente com iluminação embutida e acabamento cinza"
+                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-1000"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNnCkdwBlVRB9qtz6cjzSKn4gFnvbI1Wci3QACQYuG7qo9svAUFU8YlQRdoaeLZWsra-L2vdw3VfQ1cypLsFcSYW_ta9--0DazNg5LxFgq5CBHIjhLecfZBn1S0pX2vKIApgT_tpLTpYVkhlQWOeMI-4sy51ijhOn6QAA6MN05Ev0g5SVH205h_OM_v9ZLHfAuAvjWtJjBNjPJIn6gbKOEMO6Lzuar8g9pGUOnoIOUPhGMKps0LqbFun1Rm2ePBkjEUcNa8jDG_DU">
+                </div>
+                <div class="flex flex-col gap-2">
+                    <span class="font-label-caps text-label-caps text-on-surface-variant">SALA DE ESTAR LUXO</span>
+                    <h4 class="font-headline-md text-headline-md">Acabamento Acetinado com Molduras</h4>
+                    <div class="h-px w-full bg-primary-container mt-4"></div>
+                </div>
+            </div>
+            <!-- Project 2 -->
+            <div class="flex flex-col gap-6 mt-0 md:mt-24">
+                <div class="overflow-hidden bg-surface-container-highest aspect-[16/10]">
+                    <img alt="Parede com textura grafite em corredor"
+                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-1000"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDuKSt6OeWruX-IWGObmn5P5USj0TlUmlI2F-lWHt3AtgdibTZcHr5CAPFhDgEj5X8iGvm4zJlj_JX8W4CI_Wz8btPfPDGbSOtwCbLwNvTTOXF3D1Wi-Y9JXMdodGDb2e35TxJ413nDVBoUyHzi-FHCeiCK8zWfSUK1WJnqMvE5AgnPU5NQXCvxiR7fa7llgApcaxB2qpcvyxfKroNUPl4oqaTLEmFwcppqpWuTcY77VWRc058SWk9NH0a8AdPnGnciWAjWWHjn0g">
+                </div>
+                <div class="flex flex-col gap-2">
+                    <span class="font-label-caps text-label-caps text-on-surface-variant">HALL ARQUITETÔNICO</span>
+                    <h4 class="font-headline-md text-headline-md">Cimento Queimado Profundo</h4>
+                    <div class="h-px w-full bg-primary-container mt-4"></div>
+                </div>
+            </div>
+            <!-- Project 3 -->
+            <div class="flex flex-col gap-6">
+                <div class="overflow-hidden bg-surface-container-highest aspect-[16/10]">
+                    <img alt="Textura brilhante em parede de destaque"
+                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-1000"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKDQOW_gnFEPRvd2ndL58InXyQ1c9KeQYMI967LpXf5hgG6RJUSG6D1d8zWJmedARx_HKMtW2s_eD1fJDQdI15DxbnoCP9Dm8aE1ibfYfShxqwalJ72xhzMxA1yz2p12USWFvmarwcfAn6WuWpz6txSSc0KUT-oRFQsRF3CHgI2TrZ_AbUKlmIK32hQB2b8axekWbZ1zwfIUaf97rVmTvQFnwOajjjTrbvhUWCqnhHjjoawe4ReDHRFWTR6u9HtjMq7pkQUcihhQE">
+                </div>
+                <div class="flex flex-col gap-2">
+                    <span class="font-label-caps text-label-caps text-on-surface-variant">SUÍTE MASTER</span>
+                    <h4 class="font-headline-md text-headline-md">Textura Micro-Stelar Gold</h4>
+                    <div class="h-px w-full bg-primary-container mt-4"></div>
+                </div>
+            </div>
+            <!-- Project 4 -->
+            <div class="flex flex-col gap-6 mt-0 md:mt-24">
+                <div class="overflow-hidden bg-surface-container-highest aspect-[16/10]">
+                    <img alt="Ambiente minimalista com iluminação linear"
+                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-1000"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBszwbVtodCuvfyMfLElhP-tTaAcLuI7wDlw4Jw4mtw9hmXNctUYnPj2UpICVOIvjeRjgcLb9DKziL2_V-J8WXGoNS6Y6gJBa2GkrFPR-h8KmLgLH5Ib0NtFu8FTn7UILD7ZJg7a6Kk7CgWF4tFMLC6gTXtxFol2FJkCWgLWz_2DmB6qw5l5EhmNB0mffAOIiugOWAMOilmveOhvTQfP5JXo4RyaWzp99g13EBAQrzyYwwJbtXpB2ERC_RQ-1fvSftX2_p7lTLRKzU">
+                </div>
+                <div class="flex flex-col gap-2">
+                    <span class="font-label-caps text-label-caps text-on-surface-variant">LOFT MINIMALISTA</span>
+                    <h4 class="font-headline-md text-headline-md">Pintura Total White Fosca</h4>
+                    <div class="h-px w-full bg-primary-container mt-4"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Depoimentos Section -->
+    <section class="bg-primary-container py-section-gap px-margin-mobile md:px-margin-desktop overflow-hidden">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-16 items-start reveal active">
+            <div class="md:col-span-4 sticky top-32">
+                <span class="font-label-caps text-label-caps text-secondary-fixed mb-4 block">FEEDBACK</span>
+                <h3 class="font-display-lg text-headline-lg text-surface">O que dizem nossos clientes</h3>
+                <p class="font-body-md text-tertiary-fixed-dim mt-6">A satisfação é o nosso principal acabamento.</p>
+            </div>
+            <div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-8 reveal delay-200 active">
+                <!-- Card 1 -->
+                <div class="p-8 bg-surface-container-highest/5 border border-surface/10 flex flex-col gap-6">
+                    <div class="flex gap-1">
+                        <span class="material-symbols-outlined text-secondary text-sm"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-secondary text-sm"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-secondary text-sm"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-secondary text-sm"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-secondary text-sm"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                    </div>
+                    <p class="font-body-lg text-surface italic">"O Jardel é extremamente caprichoso. Fez o cimento
+                        queimado da minha sala e ficou idêntico ao que eu vi em revistas de decoração."</p>
+                    <div>
+                        <p class="font-label-caps text-label-caps text-surface">Ana Paula Silva</p>
+                        <p class="font-body-md text-on-surface-variant text-sm">Designer de Interiores</p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="p-8 bg-surface-container-highest/5 border border-surface/10 flex flex-col gap-6">
+                    <div class="flex gap-1">
+                        <span class="material-symbols-outlined text-secondary text-sm"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-secondary text-sm"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-secondary text-sm"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-secondary text-sm"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-secondary text-sm"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                    </div>
+                    <p class="font-body-lg text-surface italic">"Profissional pontual e muito organizado. Diferente de
+                        outros pintores, ele manteve a obra limpa do início ao fim."</p>
+                    <div>
+                        <p class="font-label-caps text-label-caps text-surface">Ricardo Mendes</p>
+                        <p class="font-body-md text-on-surface-variant text-sm">Proprietário Residencial</p>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div
+                    class="p-8 bg-surface-container-highest/5 border border-surface/10 flex flex-col gap-6 sm:col-span-2">
+                    <div class="flex gap-1">
+                        <span class="material-symbols-outlined text-secondary text-sm"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-secondary text-sm"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-secondary text-sm"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-secondary text-sm"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-secondary text-sm"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                    </div>
+                    <p class="font-body-lg text-surface italic">"Contratamos para a pintura da nossa nova loja. O
+                        resultado superou as expectativas, as texturas ficaram perfeitas sob a luz projetada."</p>
+                    <div>
+                        <p class="font-label-caps text-label-caps text-surface">Felipe Augusto</p>
+                        <p class="font-body-md text-on-surface-variant text-sm">Gerente Comercial</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Final CTA Section -->
+    <section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface text-center" id="contato">
+        <div class="max-w-4xl mx-auto flex flex-col gap-12 reveal active">
+            <span class="font-label-caps text-label-caps text-secondary">VAMOS COMEÇAR?</span>
+            <h2 class="font-display-lg text-[42px] md:text-display-lg text-primary">Pronto para transformar seus
+                ambientes?</h2>
+            <p class="font-body-lg text-body-lg text-on-surface-variant">Agende agora uma visita técnica gratuita para
+                avaliação e orçamento detalhado sem compromisso.</p>
+            <div class="flex justify-center">
+                <a href="https://wa.me/5531996501538?text=Olá%20Jardel,%20quero%20transformar%20meu%20ambiente%20e%20gostaria%20de%20um%20orçamento."
+                    target="_blank"
+                    class="bg-secondary text-surface px-12 py-6 font-label-caps text-label-caps hover:bg-primary-container transition-all duration-500 flex items-center gap-4">
+
+                    FALAR COM JARDEL NO WHATSAPP
+
+                    <span class="material-symbols-outlined" data-icon="arrow_forward">
+                        arrow_forward
+                    </span>
+
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer
+        class="w-full py-section-gap px-margin-mobile md:px-margin-desktop flex flex-col items-center gap-8 bg-on-background border-t border-outline/20">
+        <span class="material-symbols-outlined text-primary text-3xl">
+            format_paint
+        </span>
+
+        <span class="font-headline text-2xl font-bold text-primary">
+            JARDEL LEANDRO
+        </span>
+        <div class="flex gap-8">
+            <a class="text-tertiary-fixed-dim hover:text-secondary-fixed transition-colors font-body-md"
+                href="#">Privacidade</a>
+            <a class="text-tertiary-fixed-dim hover:text-secondary-fixed transition-colors font-body-md"
+                href="#">Termos</a>
+            <a href="https://wa.me/5531996501538?text=Olá%20Jardel,%20vim%20pelo%20site%20e%20gostaria%20de%20um%20orçamento."
+                target="_blank"
+                class="text-tertiary-fixed-dim hover:text-secondary-fixed transition-colors font-body-md">
+
+                WhatsApp
+
+            </a>
+        </div>
+        <p class="font-body-md text-body-md text-tertiary-fixed-dim mt-8">© 2026 Jardel Leandro — Transformando
+            ambientes com excelência e sofisticação.</p>
+    </footer>
+    <!-- Floating WhatsApp Button -->
+    <a class="fixed bottom-8 right-8 z-[100] w-16 h-16 bg-[#25D366] text-white flex items-center justify-center rounded-full shadow-2xl hover:scale-110 transition-transform duration-300"
+        href="https://wa.me/5531996501538?text=Olá%20Jardel,%20quero%20transformar%20meu%20ambiente%20e%20gostaria%20de%20um%20orçamento.">
+        <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z">
+            </path>
+        </svg>
+    </a>
+    <script>
+        // Simple Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Initial check
+
+        // Drawer Controls
+        const drawer = document.getElementById('drawer');
+        const menuIcon = document.querySelector('[data-icon="menu"]');
+        const closeIcon = document.getElementById('close-drawer');
+
+        menuIcon.addEventListener('click', () => {
+            drawer.classList.remove('-translate-x-full');
+        });
+
+        closeIcon.addEventListener('click', () => {
+            drawer.classList.add('-translate-x-full');
+        });
+
+        // Close drawer on link click
+        document.querySelectorAll('#drawer a').forEach(link => {
+            link.addEventListener('click', () => {
+                drawer.classList.add('-translate-x-full');
+            });
+        });
+        const video = document.getElementById('video-jardel');
+        video.addEventListener('ended', () => {
+            video.load(); // Reset video to the beginning
+        });
+    </script>
+</body>
+
+</html>
