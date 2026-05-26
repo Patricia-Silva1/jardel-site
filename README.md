@@ -40,7 +40,7 @@ WhatsApp:
 
 ## 🌐 Projeto online
 
-Em breve.
+Link do projeto https://jardel-pinturas-acabamentos.vercel.app
 
 ---
 
